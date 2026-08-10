@@ -62,11 +62,32 @@ BRD?
 
 ## Step 3 — Local review
 
+Review in the order the deliverables matter. **Walk the prototype first, exactly as a product
+manager would** — before you look at any comparison view.
+
+```bash
+open output/prototype/index.html
+```
+
+**The prototype walk — the gating check**
+
+- [ ] Pick a workflow, take the guided walkthrough end to end without touching anything else
+- [ ] **Click every interactive element on all three screens.** Zero dead clicks
+- [ ] Sample data is realistic — no `Lorem`, no `Field 1`, no empty controls
+- [ ] The state switcher shows every state in business language
+- [ ] The role switcher visibly changes what is available
+- [ ] Walkthrough narration makes sense to someone who has not read the BRD
+- [ ] No screen IDs, entity names, or requirement IDs visible anywhere
+- [ ] Notes can be added and exported as quotable text
+
+If the prototype fails any of these, stop. Nothing downstream matters until a non-technical
+reviewer can walk this unaided.
+
+**Then the renders**, against `design-system/reference/*.png`:
+
 ```bash
 open output/compare/*.html
 ```
-
-For each screen, against `design-system/reference/*.png`:
 
 **Bespoke render**
 
@@ -98,6 +119,9 @@ Symptoms map to causes reliably. Fix the cause, not the output.
 
 | Symptom | Cause | Fix |
 |---|---|---|
+| Dead clicks in the prototype | Transitions missing from the spec | Agent ① — then agent ⑤'s no-dead-click rule |
+| Placeholder data on screen | `sampleData` absent or ignored | Agent ① `sampleData`; agent ④ populate rule |
+| Reviewers confused by labels | Internal state names leaked to the UI | Agent ⑤ — business language only |
 | Colours slightly off | Agent emitted literals; validator missed them | Tighten `validate_tokens.py`; re-run ⑥a |
 | Layout feels generic | Inventory lacks `Use when` / `Do not use for` | Phase 06, step 4 |
 | Missing states | Spec omitted them | Agent ① instructions — states list is mandatory |
@@ -115,6 +139,7 @@ hand, stop — you are papering over a cause that will reappear on all fifty scr
 
 Only after the three screens pass:
 
+- [ ] **The prototype walk passes every check in step 3** — this one gates the rest
 - [ ] Both renders are correct and the delta is genuinely informative
 - [ ] The buildability report contains findings you would defend in front of the client
 - [ ] The pipeline ran without manual intervention between nodes

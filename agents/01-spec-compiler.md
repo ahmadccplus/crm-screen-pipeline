@@ -35,6 +35,7 @@ For every screen emit:
   actions[]         — { label, effect, guardCondition, sourceRequirement }
   transitions[]     — { trigger, destinationScreenId, condition }
   roles[]           — who can see and do what
+  sampleData[]      — 3-5 realistic example records for this screen
   openQuestions[]   — anything the BRD leaves ambiguous
 
 RULES
@@ -52,6 +53,13 @@ RULES
 - dataType uses Dynamics column types: Text, Multiline Text, Whole Number,
   Decimal, Currency, Date Only, Date and Time, Choice, Yes/No, Lookup,
   Customer, Owner, File, Image.
+
+- sampleData must be REALISTIC and domain-appropriate: plausible case
+  references, names, dates, statuses, amounts. Prefer examples the BRD already
+  gives. Never emit "Lorem ipsum", "Field 1", "Test Test", or "Value 1".
+  Product managers read placeholder data as "this is not real" and stop
+  trusting the prototype around it. Use no real personal data — invented but
+  plausible.
 
 - Never describe layout, styling, or visual arrangement. That is agent 3's job
   and you will constrain it wrongly.

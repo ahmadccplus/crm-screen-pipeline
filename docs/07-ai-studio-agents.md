@@ -15,7 +15,7 @@ its agent's Instructions field verbatim.
 | 2 | [`dynamics-mapper`](../agents/02-dynamics-mapper.md) | Opus 4.6 | High | Generation, Web search | GitHub, Open web search |
 | 3 | [`layout-planner`](../agents/03-layout-planner.md) | Opus 4.6 | High | Generation | GitHub |
 | 4 | [`html-assembler`](../agents/04-html-assembler.md) | Opus 4.6 | Low | Code execution | GitHub |
-| 5 | [`flow-linker`](../agents/05-flow-linker.md) | Opus 4.6 | Low | Code execution | GitHub |
+| 5 | [`flow-linker`](../agents/05-flow-linker.md) ⭐ | Opus 4.6 | Medium | Code execution, Generation | GitHub |
 | 6a | [`token-validator`](../agents/06a-token-validator.md) | Opus 4.6 | Low | Code execution | GitHub |
 | 6b | [`spec-critic`](../agents/06b-spec-critic.md) | Opus 4.6 | High | Generation | GitHub |
 | 7 | [`annotator`](../agents/07-annotator.md) | Opus 4.6 | Medium | Generation | GitHub |
@@ -24,12 +24,16 @@ its agent's Instructions field verbatim.
 specification and a buildability report — and if the node graph turns out not to support the
 ⑥→③ cycle you will have learned that before it costs anything.
 
+⭐ **Agent ⑤ produces the gating deliverable** — the review prototype that product and programme
+managers approve before any technical work proceeds. It runs at Medium rather than Low because
+its walkthrough narration is genuine writing for a non-technical reader.
+
 ### On "Opus everywhere"
 
-Fine for every node that reasons. Nodes ④, ⑤, and ⑥a are configured with **Low** effort and
-**Code execution** because their work is mechanical. The argument is not cost, it is
-correctness: a model improvising HTML produces different output from identical input, which
-reintroduces exactly the nondeterminism the intermediate representation exists to remove.
+Fine for every node that reasons. Nodes ④ and ⑥a are configured with **Low** effort and **Code
+execution** because their work is mechanical. The argument is not cost, it is correctness: a
+model improvising HTML produces different output from identical input, which reintroduces
+exactly the nondeterminism the intermediate representation exists to remove.
 
 Their instructions direct them to *run a script*, not to author output.
 

@@ -21,11 +21,13 @@ firm-sanctioned tooling, with no third-party Figma plugins and no new data proce
 
 ## What this produces
 
+Two audiences **in sequence** — approval gates engineering.
+
 | Deliverable | What it is | Who it's for |
 |---|---|---|
-| `specs/screen-spec.json` | Structured, requirement-traceable screen definitions | **Developers — the primary artifact** |
-| `docs/buildability-report.md` | Where the bespoke design exceeds Unified Interface, costed | Engagement lead, client |
-| `output/compare/` | Approved design vs. what actually gets built, side by side | Client sign-off |
+| `output/prototype/` | Walkable prototype: persistent shell, guided walkthrough, state and role switching, zero dead clicks | **Product & programme managers — the primary artifact** |
+| `specs/screen-spec.json` | Structured, requirement-traceable screen definitions | Developers — primary technical artifact |
+| `docs/buildability-report.md` | Where the bespoke design exceeds Unified Interface, costed | Engagement lead, client — *after* approval |
 | `requirements/defects.md` | Contradictions between the Figma prototype and the workflow spec | BA team |
 
 ## The core principle
@@ -52,11 +54,12 @@ requirements/brd.md + requirements/workflows.json
   ③ layout-planner ─────────► layouts/*.json  (semantic IR)   ◄── component-inventory.md
         │
         ▼
-  ④ html-assembler ─────────► output/screens/uci/     ◄── ui-kit-uci.css
-        │                     output/screens/bespoke/ ◄── ui-kit-bespoke.css
-        │                     output/compare/
+  ④ html-assembler ─────────► output/screens/bespoke/ ◄── ui-kit-bespoke.css  (primary)
+        │                     output/screens/uci/     ◄── ui-kit-uci.css
+        │                     output/compare/          (toggle, never the default)
         ▼
-  ⑤ flow-linker ────────────► clickable prototype
+  ⑤ flow-linker ────────────► output/prototype/  ⭐ THE GATING DELIVERABLE
+        │                     shell · walkthrough · state + role switching
         │
         ▼
   ⑥a token-validator  ──┐

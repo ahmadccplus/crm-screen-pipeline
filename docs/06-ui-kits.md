@@ -55,11 +55,20 @@ python tools/validate_tokens.py --schema-only
 
 ---
 
-## Step 2 — `ui-kit-uci.css` — build this first
+## Step 2 — `ui-kit-bespoke.css` — build this first
 
-Counterintuitive under time pressure, and correct. Its vocabulary is small and fixed, it is
-the render that does not yet exist, it is what developers need, and it is reusable on every
-Dynamics engagement the firm runs afterwards.
+Build from `tokens.json` and `02-components-variants.json`. Verify by eye against
+`design-system/reference/*.png`. Nothing automated replaces that comparison.
+
+**This kit gates the project.** It renders the review prototype that product and programme
+managers approve, and no technical work proceeds until they have. Fidelity here is not
+cosmetic — a screen that looks approximately right invites approximate feedback.
+
+## Step 3 — `ui-kit-uci.css`
+
+Needed for the buildability comparison, which happens *after* approval. Its vocabulary is small
+and fixed, so it is quick to build — and it is reusable on every Dynamics engagement the firm
+runs afterwards, which makes it the single most portable artifact here.
 
 **The complete Unified Interface vocabulary:**
 
@@ -78,11 +87,6 @@ finding, not a CSS problem** — record it for agent ② rather than inventing a
 Match real Unified Interface proportions, not the bespoke design: 1–4 column sections, label
 above control, standard command bar height, standard grid row density. Getting this
 *deliberately plain* is the point — it shows what the client will actually receive.
-
-## Step 3 — `ui-kit-bespoke.css`
-
-From `tokens.json` and `02-components-variants.json`. Verify by eye against
-`design-system/reference/*.png`. Nothing automated replaces this comparison.
 
 **Both kits implement the same component IDs.** Where the bespoke design has no equivalent for
 a UCI construct — or vice versa — record it; that gap is content for the buildability report.

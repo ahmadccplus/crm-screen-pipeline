@@ -88,10 +88,10 @@ egress. It is also worse on merit — its output is unusable div soup.
 
 ---
 
-### D7 — Dual rendering, UCI first
+### D7 — Dual rendering, **bespoke first** *(revised)*
 
-**Decision.** Every screen renders through both `ui-kit-uci.css` and `ui-kit-bespoke.css`, side
-by side. The UCI kit is built first.
+**Decision.** Every screen renders through both kits. **`ui-kit-bespoke.css` is built first**,
+and the bespoke render is the default view everywhere. The comparison is a toggle.
 
 **Context.** The approved Figma design is bespoke; the target is a model-driven app whose
 Unified Interface cannot render it.
@@ -101,9 +101,43 @@ Unified Interface cannot render it.
   something undeliverable.
 - *UCI only* — politically difficult, and discards the design-exploration use case.
 
-**Why UCI first.** Its vocabulary is small and fixed (a day of CSS); it is the artifact that
-does not already exist; and it is reusable on every future Dynamics engagement. The client
-already has the bespoke prototype — it is the Figma file.
+**Revision.** This originally specified UCI first, reasoning that the client already had the
+bespoke prototype in Figma so the honest render was the artifact that did not exist.
+
+That reasoning was wrong for the actual primary audience. A Figma file with partial wiring is
+not something a product or programme manager can *walk*. The artifact that does not exist is a
+complete, clickable, every-button-works version of the approved design — and per D14 that
+artifact gates the entire engagement.
+
+UCI second still holds: small vocabulary, fast to build, and the most portable thing here.
+
+---
+
+### D14 — Approval precedes engineering
+
+**Decision.** The pipeline serves two audiences in a fixed order. Product and programme managers
+approve a walkable prototype first; developer handoff and the buildability conversation follow.
+
+**Consequences that ripple through the design.**
+
+- The **review prototype** (`output/prototype/`) is the primary deliverable, not
+  `screen-spec.json` — which remains primary *for developers*, second overall.
+- Agent ⑤ is promoted from mechanical wiring to producing the gating artifact, at Medium
+  effort rather than Low, because walkthrough narration is genuine writing for a non-technical
+  reader.
+- **Zero dead clicks** becomes a hard rule. One dead button and a non-technical reviewer stops
+  trusting everything around it.
+- **Sample data realism** becomes a hard rule, and `sampleData[]` is added to agent ①'s output.
+  `Field 1 / Lorem ipsum` reads as "this is not real" and costs more credibility than any
+  layout flaw.
+- Role and state switching become first-class review controls in business language. *"What does
+  an approver see that a requester doesn't?"* is frequently a product manager's first question.
+- The buildability report is **sequenced after approval**. Leading with constraints in front of
+  people evaluating whether the system does their job is the wrong conversation at the wrong
+  time.
+
+**Why.** Requirements risk resolves in the approval session, not the handoff. Building the
+technical artifacts against a flow nobody has signed off is how the expensive rework happens.
 
 ---
 
@@ -118,9 +152,10 @@ judgment; surfaced in build it is a change request.
 
 ---
 
-### D9 — `screen-spec.json` is the primary developer artifact
+### D9 — `screen-spec.json` is the primary *developer* artifact
 
-**Decision.** The spec, not the HTML, is what developers build from.
+**Decision.** The spec, not the HTML, is what developers build from. Per D14 it is second
+overall — the review prototype gates it.
 
 **Why.** Model-driven screens are configured, not designed. Developers need entity and field
 lists, form tab/section/column structure, view column definitions, BPF stages, and business

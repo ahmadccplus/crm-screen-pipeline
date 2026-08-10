@@ -20,13 +20,20 @@ decisions made here.
 
 ## 2. What the output is for
 
-The generated HTML is a **communication artifact, not shipping code**. Three uses:
+The generated HTML is a **communication artifact, not shipping code**. It serves two audiences
+**in sequence**, and the order gates the project.
 
-1. **Clickable prototype** for client sign-off
-2. **Visual specification** handed to Dynamics developers
-3. **Fast design exploration** — generating screens that were never drawn in Figma
+**First — product and programme managers approve how the system works.** They walk a complete
+clickable prototype, click every button, see every state, and understand each flow without
+reading a BRD. This is the primary deliverable. Nothing technical proceeds until it lands.
 
-It does not need to *be* the build. It needs to look production-real and be *buildable*.
+**Then — developers build it,** from `screen-spec.json` and the annotated handoff, while the
+engagement lead handles what Unified Interface cannot render natively.
+
+A third use follows for free: generating screens that were never drawn in Figma.
+
+It does not need to *be* the build. It needs to look production-real, be walkable by a
+non-technical reviewer, and be *buildable*.
 
 ## 3. The four decisions everything rests on
 
@@ -98,17 +105,24 @@ layouts/*.json ───────────┤
                           └──► ui-kit-uci.css ─────► what Dynamics will build
 ```
 
-Every screen renders twice, side by side. **The delta is the buildability report** — shown,
-not described. That is a far stronger artifact than a document explaining that section 4.2
-isn't feasible, and it turns an awkward finding into a professional one.
+Every screen renders twice. **The delta is the buildability report** — shown, not described.
+That is a far stronger artifact than a document explaining that section 4.2 isn't feasible, and
+it turns an awkward finding into a professional one.
 
-A note on emphasis: the client **already has** the bespoke prototype — it is the Figma file.
-Rebuilding it in HTML duplicates something that exists. The artifact that does *not* exist is
-the honest one. Build `ui-kit-uci.css` first; its vocabulary is smaller, it is what developers
-need, and it is reusable on every Dynamics engagement that follows.
+**But the two renders are not equal, and they are not simultaneous.**
 
-The bespoke renderer still earns its place — it generates screens that were never drawn, which
-the Figma file cannot do.
+Build **`ui-kit-bespoke.css` first.** It renders the review prototype that product and
+programme managers approve, and approval gates everything downstream. A Figma file with partial
+wiring is not something a product manager can walk — the artifact that does not exist is a
+complete, clickable, every-button-works version of the approved design.
+
+Build `ui-kit-uci.css` second, for the buildability conversation that follows approval. Its
+vocabulary is small, so it is fast, and it is reusable on every Dynamics engagement afterwards.
+
+**The comparison view is never the default.** Leading with a side-by-side puts a technical
+limitation in front of people trying to evaluate whether the system does their job. Show the
+approved design working end to end; surface the comparison when the conversation turns to
+build.
 
 ## 5. Where things run
 

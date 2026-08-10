@@ -9,7 +9,7 @@ in AI Studio, verbatim.
 | 2 | [`dynamics-mapper`](02-dynamics-mapper.md) | Opus 4.6 | High | Generation, Web search | GitHub, Open web search |
 | 3 | [`layout-planner`](03-layout-planner.md) | Opus 4.6 | High | Generation | GitHub |
 | 4 | [`html-assembler`](04-html-assembler.md) | Opus 4.6 | Low | Code execution | GitHub |
-| 5 | [`flow-linker`](05-flow-linker.md) | Opus 4.6 | Low | Code execution | GitHub |
+| 5 | [`flow-linker`](05-flow-linker.md) ⭐ | Opus 4.6 | Medium | Code execution, Generation | GitHub |
 | 6a | [`token-validator`](06a-token-validator.md) | Opus 4.6 | Low | Code execution | GitHub |
 | 6b | [`spec-critic`](06b-spec-critic.md) | Opus 4.6 | High | Generation | GitHub |
 | 7 | [`annotator`](07-annotator.md) | Opus 4.6 | Medium | Generation | GitHub |
@@ -34,9 +34,12 @@ specification and a buildability report — and if the node graph turns out not 
 
 If the cycle is unsupported, run ③→④→⑤→⑥ as a fixed three-pass chain.
 
-## Why three nodes run at Low effort
+⭐ **Agent ⑤ produces the gating deliverable** — the walkable review prototype that product and
+programme managers approve before any technical work begins.
 
-④, ⑤, and ⑥a do mechanical work and are instructed to *run scripts*, not author output. The
+## Why two nodes run at Low effort
+
+④ and ⑥a do mechanical work and are instructed to *run scripts*, not author output. The
 argument is correctness rather than cost: a model improvising HTML produces different output
 from identical input, which reintroduces exactly the nondeterminism the intermediate
 representation exists to remove.

@@ -28,12 +28,23 @@ OUTPUT
   output/screens/bespoke/<screen-id>.html
   output/compare/<screen-id>.html
 
-Render each layout TWICE: once through ui-kit-uci.css to output/screens/uci/,
-once through ui-kit-bespoke.css to output/screens/bespoke/. Emit
-output/compare/<screen-id>.html placing the two side by side, labelled
-"As designed" and "As built in Dynamics".
+Render each layout TWICE: once through ui-kit-bespoke.css to
+output/screens/bespoke/, once through ui-kit-uci.css to output/screens/uci/.
+
+THE BESPOKE RENDER IS PRIMARY. It is what agent 5 assembles into the review
+prototype that non-technical reviewers approve. Build it first, and treat any
+defect in it as blocking.
+
+Also emit output/compare/<screen-id>.html placing the two side by side, labelled
+"As designed" and "As built in Dynamics". This supports the buildability
+conversation LATER — it is not the default view anyone is shown.
 
 RULES
+
+- Populate every screen with the sampleData from the spec. Never emit "Lorem
+  ipsum", "Field 1", "Test", or an empty control where a value belongs. A
+  non-technical reviewer reads placeholder text as "this is not real", and
+  stops trusting everything around it.
 
 - Resolve component IDs to markup from design-system/components/. Never invent
   markup for an ID you cannot find — fail loudly and report the missing template.

@@ -101,6 +101,16 @@
             }
           },
 
+          "sampleData": {
+            "type": "array",
+            "minItems": 3,
+            "description": "Realistic example records. Placeholder text ('Lorem ipsum', 'Field 1', 'Test') reads as 'this is not real' to a non-technical reviewer and costs more credibility than any layout flaw. Invented but plausible — never real personal data.",
+            "items": {
+              "type": "object",
+              "additionalProperties": { "type": ["string", "number", "boolean", "null"] }
+            }
+          },
+
           "openQuestions": {
             "type": "array",
             "description": "Ambiguities. Never resolved by guessing — the highest-value field here.",
