@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Design Tokens",
+  "description": "Two layers. Agents reference semantic names only; primitives exist so a rebrand is a one-line change.",
+  "type": "object",
+  "required": ["primitive", "semantic"],
+  "properties": {
+    "primitive": {
+      "type": "object",
+      "description": "Raw values. Never referenced directly by an agent.",
+      "properties": {
+        "color":  { "type": "object", "additionalProperties": { "type": "string" } },
+        "space":  { "type": "object", "additionalProperties": { "type": "string" } },
+        "radius": { "type": "object", "additionalProperties": { "type": "string" } },
+        "font":   { "type": "object", "additionalProperties": { "type": "string" } },
+        "shadow": { "type": "object", "additionalProperties": { "type": "string" } }
+      }
+    },
+    "semantic": {
+      "type": "object",
+      "description": "What agents reference. Values are {primitive.group.name} references.",
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^\\{primitive\\.[a-z]+\\.[A-Za-z0-9_-]+\\}$"
+      }
+    }
+  },
+  "examples": [
+    {
+      "primitive": {
+        "color":  { "blue-600": "#1A5276", "grey-050": "#F4F6F7" },
+        "space":  { "1": "4px", "2": "8px", "3": "12px", "4": "16px" },
+        "radius": { "sm": "2px", "md": "4px" },
+        "font":   { "size-200": "14px", "size-300": "16px" }
+      },
+      "semantic": {
+        "color-surface-raised": "{primitive.color.grey-050}",
+        "color-action-primary": "{primitive.color.blue-600}",
+        "space-field-gap":      "{primitive.space.3}",
+        "font-body":            "{primitive.font.size-200}"
+      }
+    }
+  ]
+}

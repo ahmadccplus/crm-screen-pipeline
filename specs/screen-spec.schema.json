@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Screen Specification",
+  "description": "Output of agent 1 (spec-compiler). The primary developer artifact.",
+  "type": "object",
+  "required": ["screens"],
+  "properties": {
+    "screens": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "purpose", "entity", "fields", "states", "actions"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+          "name": { "type": "string" },
+          "purpose": { "type": "string" },
+          "entity": {
+            "type": "string",
+            "description": "The Dynamics table this screen operates on."
+          },
+
+          "fields": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["label", "dataType", "required", "sourceRequirement"],
+              "properties": {
+                "label": { "type": "string" },
+                "logicalName": { "type": "string" },
+                "dataType": {
+                  "enum": ["Text", "Multiline Text", "Whole Number", "Decimal",
+                           "Currency", "Date Only", "Date and Time", "Choice",
+                           "Yes/No", "Lookup", "Customer", "Owner", "File", "Image"]
+                },
+                "required": { "type": "boolean" },
+                "defaultValue": { "type": ["string", "number", "boolean", "null"] },
+                "validation": { "type": "string" },
+                "readOnlyWhen": { "type": "string" },
+                "visibleWhen": { "type": "string" },
+                "sourceRequirement": {
+                  "type": "string",
+                  "description": "BRD section ID. Mandatory — no traceability, no output."
+                }
+              }
+            }
+          },
+
+          "states": {
+            "type": "array",
+            "minItems": 5,
+            "description": "Must include default, empty, loading, error, no-permission.",
+            "items": {
+              "type": "object",
+              "required": ["name"],
+              "properties": {
+                "name": { "type": "string" },
+                "description": { "type": "string" },
+                "enteredWhen": { "type": "string" }
+              }
+            }
+          },
+
+          "actions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["label", "effect", "sourceRequirement"],
+              "properties": {
+                "label": { "type": "string" },
+                "effect": { "type": "string" },
+                "guardCondition": { "type": "string" },
+                "sourceRequirement": { "type": "string" }
+              }
+            }
+          },
+
+          "transitions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["trigger", "destinationScreenId"],
+              "properties": {
+                "trigger": { "type": "string" },
+                "destinationScreenId": { "type": "string" },
+                "condition": { "type": "string" }
+              }
+            }
+          },
+
+          "roles": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["role"],
+              "properties": {
+                "role": { "type": "string" },
+                "canView": { "type": "boolean" },
+                "canEdit": { "type": "boolean" },
+                "restrictedActions": { "type": "array", "items": { "type": "string" } }
+              }
+            }
+          },
+
+          "openQuestions": {
+            "type": "array",
+            "description": "Ambiguities. Never resolved by guessing — the highest-value field here.",
+            "items": {
+              "type": "object",
+              "required": ["question"],
+              "properties": {
+                "question": { "type": "string" },
+                "sourceRequirement": { "type": "string" },
+                "conflictingReadings": { "type": "array", "items": { "type": "string" } }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
