@@ -1,0 +1,40 @@
+# ─────────────────────────────────────────────────────────────
+# CLIENT DATA — NEVER COMMIT
+# This repository holds METHOD, TOOLING, and AGENT INSTRUCTIONS only.
+# No BRD content, no Figma extracts, no generated screens.
+# ─────────────────────────────────────────────────────────────
+
+requirements/source/*
+!requirements/source/.gitkeep
+requirements/brd.md
+requirements/workflows.json
+requirements/workflows.csv
+requirements/defects.md
+
+design-system/figma-extract/*
+!design-system/figma-extract/.gitkeep
+design-system/reference/*
+!design-system/reference/.gitkeep
+design-system/tokens.json
+design-system/component-inventory.md
+design-system/ui-kit-*.css
+design-system/drift-report.txt
+design-system/components/*
+!design-system/components/.gitkeep
+
+specs/*.json
+!specs/*.schema.json
+layouts/*
+!layouts/.gitkeep
+output/*
+!output/.gitkeep
+docs/buildability-report.md
+
+# ─────────────────────────────────────────────────────────────
+# Tooling
+# ─────────────────────────────────────────────────────────────
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+.env
